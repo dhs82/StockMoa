@@ -2,6 +2,15 @@
 
 국내 주식 시세와 기업 공시를 조회하고 가상투자를 경험하는 서비스. 데이터 저장소의 역할, 모의 체결 기준, 뉴스 분석의 한계와 성능 측정 결과를 담았다.
 
+![StockMoa 대표 이미지](frontend/public/ai-prediction-hero-3d-dashboard-wide.png)
+
+## 프로젝트 자료
+
+- [서비스 로고](frontend/public/stockmoa-logo-integrated.png)
+- [AI 예측 화면 이미지](frontend/public/ai-prediction-hero-3d-dashboard-wide.png)
+- [로고와 화면 이미지 전체](frontend/public)
+- [기능별 시연 순서](docs/demo-scenario.md)
+
 ## 문서
 
 - [스톡모아 통합 요구사항 명세서](docs/specification/stockmoa-requirements.md)
