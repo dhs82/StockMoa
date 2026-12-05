@@ -11,8 +11,8 @@
 <p align="center">
   <a href="#tech-stack">기술 스택</a> &nbsp;·&nbsp;
   <a href="#features">서비스 흐름</a> &nbsp;·&nbsp;
-  <a href="#gallery">디자인 자료</a> &nbsp;·&nbsp;
-  <a href="#architecture">시스템 구조</a> &nbsp;·&nbsp;
+  <a href="#screenshots">실행 화면</a> &nbsp;·&nbsp;
+  <a href="#architecture">기술 아키텍처</a> &nbsp;·&nbsp;
   <a href="#measurements">성능 측정</a> &nbsp;·&nbsp;
   <a href="#documentation">시연·문서</a>
 </p>
@@ -51,9 +51,27 @@
 
 뉴스 방향 분석은 기사별·종목별로 상승·중립·하락을 표시합니다. MVP는 뉴스 제목을 사용하며 화면의 확신도는 분류기 내부 참고값입니다. [뉴스 분석 요구사항과 검증 범위](docs/specification/ai-news-prediction-requirements.md)
 
+<a id="screenshots"></a>
+
+## 03. 실행 화면
+
+로컬 시연에서 캡처한 시장 대시보드입니다. 시연용 시세로 지수와 종목을 둘러보고, 예시 기사와 테스트 기업 공시로 분석 결과의 근거를 확인합니다.
+
+### 시장 대시보드
+
+<a href="docs/assets/readme/demo-market.jpg"><img src="docs/assets/readme/demo-market.jpg" alt="코스피·코스닥과 원/달러 환율, 거래가 활발한 종목을 모은 시장 대시보드" width="100%"></a>
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><strong>뉴스 분석</strong><br><a href="docs/assets/readme/demo-news.jpg"><img src="docs/assets/readme/demo-news.jpg" alt="선택한 시연 기사의 분석 방향과 판단 근거가 오른쪽에 표시된 뉴스 피드" width="100%"></a></td>
+    <td width="50%" valign="top"><strong>공시 질의</strong><br><a href="docs/assets/readme/demo-disclosure.jpg"><img src="docs/assets/readme/demo-disclosure.jpg" alt="테스트 기업의 배당 질문에 대한 답변과 근거 공시, DART 원문 링크" width="100%"></a></td>
+  </tr>
+</table>
+
 <a id="gallery"></a>
 
-## 03. 브랜드와 서비스 일러스트
+<details>
+<summary>브랜드와 서비스 일러스트 보기</summary>
 
 <table>
   <tr>
@@ -64,9 +82,16 @@
 
 [대시보드 일러스트 원본](frontend/public/ai-prediction-hero-3d-dashboard-wide.png) · [전체 이미지 자료](frontend/public)
 
+</details>
+
 <a id="architecture"></a>
 
-## 04. 공시 본문과 거래 원장을 나누는 구조
+## 04. 기술 아키텍처
+
+<a href="docs/assets/readme/architecture.png"><img src="docs/assets/readme/architecture.png" alt="React와 Spring Boot에서 FastAPI, MySQL, MongoDB, Redis, Elasticsearch로 요청이 분기되는 스톡모아 아키텍처" width="100%"></a>
+
+<details>
+<summary>요청 흐름을 Mermaid로 보기</summary>
 
 ```mermaid
 flowchart LR
@@ -77,6 +102,10 @@ flowchart LR
     S --> E[("Elasticsearch · 검색 색인")]
     S --> F["FastAPI · 뉴스 분류와 공시 질의"]
 ```
+
+도식에 사용한 아이콘 · [Devicon](https://github.com/devicons/devicon/tree/v2.17.0) · [Simple Icons](https://github.com/simple-icons/simple-icons/tree/13.21.0) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
+
+</details>
 
 공시 원문은 MongoDB에, 주문·계좌처럼 관계 정합성이 중요한 기록은 MySQL에 저장합니다. 검색 색인은 원본에서 다시 만들 수 있습니다. [구성 요소별 책임과 장애 시 처리](docs/architecture/system-overview.md)
 
